@@ -76,6 +76,10 @@ const fly = (dt, T, w, P, W, H) => {
 };
 let wait = 0; const gust = (dx, dy, x, y) => { const now = performance.now(), sp = Math.hypot(dx, dy); if (sp < 9 || now < wait) return; const P = spot(box.clientWidth, box.clientHeight); if (x < P.near[0] - 40 || y < P.far[1] - 20) return; wait = now + 170; loose(x + (Math.random() - .5) * 70, y + (Math.random() - .5) * 50, clamp(dx * 13, -420, 420), clamp(dy * 9, -260, 120) - 40); };
 if (hero) paint($('#sky'), $('.pic', hero).parentElement, spot, { gust, after: calm ? null : fly });
-/* The same garden at the bottom of the page. It grows up behind the card with the other portfolio on it */
-const garden = (w, h) => { const card = $('.mine', by); if (innerWidth <= 760) { const k = w / 370, y = card.offsetTop; return { sky: [.2, .1, .62], far: [w * .5 - 20 * k, y - 214, 250 * k, 1.1], near: [w * .5 - 200 * k, y - 150, 330 * k, 1.05] }; } const k = h / 528 * Math.min(1, w / 1180), x = card.offsetLeft, big = innerWidth > 1080; return { sky: [.16, .14, .56], far: [x - (big ? 132 : 30) * k, h - 520 * k, 600 * k, 1.12], near: [x - (big ? 11 : -30) * k, h - 300 * k, 800 * k, 1.05] }; };
+/* The same garden at the bottom of the page. It starts where the words and the buttons stop */
+const garden = (w, h) => {
+  const a = $('.hey', by), c = $('.credit', by);
+  if (innerWidth <= 760) { const top = c.offsetTop + c.offsetHeight + 18, k = w / 370; return { sky: [.2, .1, .62], far: [w * .5 - 150 * k, top, 370 * k, 1.1], near: [w * .5 - 196 * k, h - 238 * k, 430 * k, 1.05] }; }
+  const x = a.offsetLeft + a.offsetWidth + 20, room = w - x, k = Math.min(h / 528, room / 660), F = Math.min(room / .9, h * 1.05); return { sky: [.16, .14, .56], far: [x + 8, h - F * .92, F, 1.1], near: [w - 610 * k, h - 318 * k, 700 * k, 1.05] };
+};
 const by = $('.hello .pic'); if (by) soon(by, () => paint($('#sky2'), by, garden), '40%');
