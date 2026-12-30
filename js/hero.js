@@ -50,11 +50,12 @@ async function paint(cv, host, place, o = {}) {
 }
 /* The front page */
 const hero = $('.hero'), box = $('.petals', hero);
-const small = () => innerWidth < 760;
+const small = () => innerWidth <= 760 || innerHeight >= innerWidth; /* anything taller than it is wide has the words on top and the flowers under them */
 let words = null; /* where the writing is, so the flowers can stand clear of it */
 const spot = (w, h) => {
   const W = words || [90, 200, w * .6, h * .66];
   if (w < 740) { const top = Math.max(W[3] + 6, h * .5), T = h - top, k = T / 470; return { sky: [.80, .03, .74], far: [w * .5 - 190 * k, top, 460 * k, 1.1], near: [w * .5 - 236 * k, h - 284 * k, 520 * k, 1.05] }; }
+  if (small()) { const top = Math.max(W[3] + 10, h * .46), k = (h - top) / 470; return { sky: [.72, .03, .5], far: [w - 500 * k, top, 500 * k, 1.1], near: [w - 640 * k, h - 330 * k, 720 * k, 1.05] }; }
   /* the lilies start where the longest line stops, and the roses fill the corner under them */
   const room = w - W[2], k = Math.min(h / 872, w / 1240, room / 540), F = clamp(room / .87, 300, 820 * h / 872); return { sky: [.62, .04, .74], far: [W[2] + 6, h - Math.min(F * .985, h * .74), F, 1.1], near: [w - 690 * k, h - 384 * k, 790 * k, 1.05] };
 };
@@ -80,6 +81,6 @@ if (hero) paint($('#sky'), $('.pic', hero).parentElement, spot, { gust, after: c
 const garden = (w, h) => {
   const a = $('.hey', by), c = $('.credit', by);
   if (innerWidth <= 760) { const top = c.offsetTop + c.offsetHeight + 18, k = w / 370; return { sky: [.2, .1, .62], far: [w * .5 - 150 * k, top, 370 * k, 1.1], near: [w * .5 - 196 * k, h - 238 * k, 430 * k, 1.05] }; }
-  const x = a.offsetLeft + a.offsetWidth + 20, room = w - x, k = Math.min(h / 528, room / 660), F = Math.min(room / .9, h * 1.05); return { sky: [.16, .14, .56], far: [x + 8, h - F * .92, F, 1.1], near: [w - 610 * k, h - 318 * k, 700 * k, 1.05] };
+  const x = a.offsetLeft + a.offsetWidth + 20, room = w - x, k = Math.min(h / 528, room / 660), F = Math.min(room / .9, h * 1.05); return { sky: [.16, .14, .56], far: [Math.max(x + 8, w - 700 * k), h - F * .92, F, 1.1], near: [w - 640 * k, h - 334 * k, 740 * k, 1.05] };
 };
 const by = $('.hello .pic'); if (by) soon(by, () => paint($('#sky2'), by, garden), '40%');

@@ -12,12 +12,12 @@ const E = [
   ['Slaughterhouse-Five', 'the book', 'https://en.wikipedia.org/wiki/Slaughterhouse-Five', "A novel told entirely out of order, in which the reader is somehow never lost. To be quoted at anyone who insists that a flow has to go in a straight line."],
   ['User Friendly', 'the book', 'https://www.goodreads.com/book/show/41940285-user-friendly', "A book by Cliff Kuang and Robert Fabricant. It opens beside a nuclear plant whose control room made no sense, and ends up explaining my job to my relatives better than I ever have."],
   ['Visualexplr', '@visualexplr', 'https://x.com/visualexplr', "An account on X that posts the moving thing and spares you the thread about it. Clips are replayed until the curve can be guessed, which is usually around the fortieth time."]];
-const book = $('#book'), leaf = $('#leaf'), lens = $('#lens'), inn = $('.lens-in', lens), hint = document.createElement('div');
+const book = $('#book'), leaf = $('#leaf'), lens = $('#lens'), inn = $('.loupe-in', lens), hint = document.createElement('div');
 leaf.innerHTML = `<div class="folio"><span>Emil</span><span>214</span><span>Visualexplr</span></div><div class="cols">${E.map(([n, , u, d]) => `<a href="${u}" target="_blank" rel="noopener"><b>${n}.</b> ${d}</a>`).join('')}</div>`;
-hint.className = 'lens-tag'; lens.append(hint);
+hint.className = 'loupe-tag'; lens.append(hint);
 /* two copies of the same page inside the glass: a clear one, and one that goes soft towards the rim */
 const near = leaf.cloneNode(true), edge = leaf.cloneNode(true);
-[near, edge].forEach((n, i) => { n.removeAttribute('id'); n.className = 'leaf copy'; n.inert = true; const w = document.createElement('div'); w.className = i ? 'ringed' : 'plain'; w.append(n); inn.append(w); });
+[near, edge].forEach((n, i) => { n.removeAttribute('id'); n.className = 'leaf copy'; n.inert = true; const w = document.createElement('div'); w.className = i ? 'loupe-soft' : 'loupe-clear'; w.append(n); inn.append(w); });
 const x = new Spring(0, .42), y = new Spring(0, .42), links = $$('.cols a', leaf); let named = -1, wide = 0;
 const at = i => { const a = links[i].getBoundingClientRect(), b = book.getBoundingClientRect(); return [a.left - b.left + a.width * .5, a.top - b.top + a.height * .5]; };
 document.fonts.ready.then(() => { const [a, b] = at(finger ? 0 : 5); x.set(a); y.set(b); step(0); });
