@@ -1,0 +1,24 @@
+/* The phones, and what's inside them */
+.phone{position:relative;width:402px;height:874px;transform-origin:0 0;flex:none}
+.phone::before{content:"";position:absolute;inset:-11px;border-radius:67px;background:#08080a;box-shadow:0 0 0 1.2px #2b2c2f,0 0 0 3.2px #a5a7ab,0 0 0 3.9px #55565a,0 50px 70px -34px rgba(30,40,64,.42),0 12px 26px -12px rgba(30,40,64,.22)}
+.phone>i{position:absolute;width:3.4px;border-radius:2px;background:linear-gradient(90deg,#77797e,#b4b6ba)}
+.phone>i:nth-of-type(1){left:-18px;top:140px;height:30px}.phone>i:nth-of-type(2){left:-18px;top:206px;height:58px}.phone>i:nth-of-type(3){left:-18px;top:278px;height:58px}.phone>i:nth-of-type(4){left:416.6px;top:220px;height:94px}
+.screen{position:absolute;inset:0;border-radius:56px;overflow:hidden;background:#0b0b0c;contain:strict;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;text-rendering:geometricPrecision;isolation:isolate}
+.screen .stack,.screen .over,.screen .s,.screen .sys{position:absolute;inset:0}.screen .stack{isolation:isolate}
+.stack>.s{isolation:isolate}.screen .over,.screen .sys{pointer-events:none}.screen .s{overflow:hidden;transform-origin:50% 50%}
+.screen .sb,.screen .hb{position:absolute;inset:0;transition:color .35s,opacity .35s}
+.screen .isl{position:absolute;left:0;top:0;background:#000;overflow:hidden;will-change:transform,width,height}.isl .in{position:absolute;inset:0;transition:opacity .3s .12s,filter .3s .12s}.isl .in.hi{opacity:0;filter:blur(8px)}.isl .in.bye{opacity:0;filter:blur(6px);transition-delay:0s;transition-duration:.18s}
+.phone:not(.posyphone) .screen button,.bit button{all:unset;box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .28s cubic-bezier(.2,.8,.2,1)}
+.phone:not(.posyphone) .screen button:active,.bit button:active{scale:.965;transition-duration:.08s}
+.screen :focus-visible,.bit :focus-visible{outline:2.5px solid #3ca7c9;outline-offset:3px;border-radius:12px}
+.screen .grab,.bit .grab{cursor:grab}.screen .held,.bit .held{cursor:grabbing}
+.screen img,.bit img{pointer-events:none;-webkit-user-drag:none}
+.bit{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;-webkit-user-select:none;user-select:none}
+.swap{display:inline-grid}.swap>*{grid-area:1/1;transition:opacity .38s,filter .38s}.swap>.out{opacity:0;filter:blur(7px)}
+/* Posy brings its own screen, laid out in the same points */
+.posyphone{--k:1;--u:1px;--out:cubic-bezier(.22,.8,.2,1)}.posyphone .screen{background:#fff}.posyphone .app{position:absolute;left:0;top:0;width:402px;height:874px;overflow:hidden;font-size:17px;line-height:1.3}
+.posyphone .bar{position:absolute;z-index:7;left:0;right:0;top:0;height:62px;display:flex;justify-content:space-between;align-items:center;padding:0 31px 2px 50px;font:600 16.5px/1 Inter,sans-serif;letter-spacing:-.02em;pointer-events:none;transition:color .5s;color:#161514}.posyphone .bar b{font-weight:600}.posyphone .bar i{all:unset;position:absolute;left:138px;top:11px;width:126px;height:37px;border-radius:18.5px;background:#000}.posyphone .bar svg{width:74px;height:13px}
+.posyphone .home-bar{position:absolute;z-index:7;left:131px;bottom:8px;width:140px;height:5px;border-radius:9px;background:currentColor;pointer-events:none;color:#161514}.posyphone .frame{display:none}
+.posyphone .screen .stack{display:none}
+.s .sw,.bit .sw{grid-area:1/1}.sw{display:block;transition:opacity .55s cubic-bezier(.22,.8,.2,1),filter .55s cubic-bezier(.22,.8,.2,1),transform .7s cubic-bezier(.22,.8,.2,1)}.sw.fresh{opacity:0;filter:blur(8px);transform:translateY(5px)}.sw.gone{opacity:0;filter:blur(8px);transform:translateY(-4px)}
+.phone .screen>img{position:absolute;inset:0;width:100%;height:100%}

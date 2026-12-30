@@ -1,0 +1,89 @@
+/* Posy: paper, blossom and cerulean. Everything inside .app is laid out in points on a 402 by 874 screen. */
+.posy{--ink:#161514;--soft:#77736d;--fell:"IM Fell Great Primer",Georgia,serif;--comm:"Commissioner","Helvetica Neue",Arial,sans-serif;background:#fbfaf8;color:var(--ink);font-family:var(--comm);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.posy,.posy .fan{overflow:clip}.posy *{box-sizing:border-box;margin:0}.posy button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* the sky at the top of the screen is the sky the paper came from */
+.posy .haze{position:absolute;left:0;right:0;top:0;height:520px;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 34%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.72) 34%,transparent 100%);transition:height 0s}
+.posy .haze i{position:absolute;inset:0;background:50% 8%/auto 122%;background-position:77% 8%;opacity:0;transition:opacity 1.5s cubic-bezier(.4,0,.3,1)}.posy .haze i.on{opacity:.74}.posy .haze i:nth-child(4).on{opacity:.94}
+.posy .haze::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,38,74,.62),rgba(22,38,74,.52) 24%,rgba(22,38,74,0) 46%);opacity:0;transition:opacity 1.5s cubic-bezier(.4,0,.3,1)}.posy.dark .haze::after{opacity:1}
+.posy .haze{transition:height 1.2s var(--out)}.posy.people .haze{height:720px}
+.posy canvas{position:absolute;inset:0;width:402px;height:874px;pointer-events:none;z-index:2}
+.posy .touch{position:absolute;left:0;right:0;top:126px;height:498px;z-index:3;touch-action:none}.posy.people .touch{height:620px}
+.posy .touch.dragging{cursor:grabbing!important}
+/* clear glass: you can see the sky through it, and the light catches its rim */
+.posy .glass{position:relative;color:var(--ink);background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.03) 46%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(2.5px) saturate(1.4);backdrop-filter:blur(2.5px) saturate(1.4);box-shadow:inset 0 1px 1.5px rgba(255,255,255,.62),inset 0 -6px 9px -6px rgba(255,255,255,.62),inset 0 0 0 .5px rgba(255,255,255,.22),0 .5px 1px rgba(28,62,82,.16),0 12px 20px -10px rgba(28,62,82,.44)}
+.posy .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.1px;background:conic-gradient(from 312deg,#fff,rgba(255,255,255,.25) 17%,rgba(255,255,255,.12) 34%,rgba(255,255,255,.95) 50%,rgba(255,255,255,.3) 66%,rgba(255,255,255,.1) 84%,#fff);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.posy.lens .round.glass{backdrop-filter:url(#lens-round) saturate(1.35)}.posy.lens .again.glass{backdrop-filter:url(#lens-pill) saturate(1.35)}
+.posy .round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;transition:transform .6s var(--out),opacity .5s var(--out),filter .5s var(--out),visibility 0s}
+.posy .round:active,.posy .pill:active{transform:scale(.94);transition-duration:.14s}
+.posy .round svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.posy .pill{height:44px;border-radius:22px;font-weight:550;font-size:15.5px;letter-spacing:-.006em;display:grid;place-items:center;transition:transform .5s var(--out),opacity .6s var(--out),filter .6s var(--out),visibility .6s}
+/* head: both buttons sit on the name's own line, and the small line hangs under it */
+.posy .head{position:absolute;z-index:7;left:18px;right:18px;top:61px;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:44px 18px;color:var(--ink);transition:color .9s}
+.posy .who{display:contents}.posy .who h3{grid-area:1/2;font:400 33px/44px var(--fell);letter-spacing:-.018em;text-align:center;display:grid;white-space:nowrap;padding-bottom:1px}.posy .who h3 .sw{grid-area:1/1}
+.posy .sub-line{grid-area:2/1/3/4;font-size:13.5px;line-height:18px;color:#46525a;display:grid;text-align:center;transition:color .9s}.posy .sub-line .sw{grid-area:1/1}
+.posy .nav{grid-area:1/1}.posy .side{grid-area:1/3;display:grid}.posy .side>*{grid-area:1/1}
+.posy.dark .head{color:#fff}.posy.dark .sub-line{color:rgba(255,255,255,.86)}.posy.dark .head .glass{color:#fff}
+.posy~.bar{transition:color .9s}.posy.dark~.bar{color:#fff}
+.posy.people .nav,.posy .undone:disabled,.posy.wrapped .undone,.posy.people .undone,.posy:not(.wrapped) .skin,.posy.people .skin,.posy.given .skin,.posy.reading .skin{opacity:0;transform:scale(.7);filter:blur(6px);visibility:hidden;transition:transform .5s var(--out),opacity .3s var(--out),filter .3s,visibility .5s}
+/* the next sky, waiting in a glass button */
+.posy .skin i{width:28px;height:28px;border-radius:50%;background:60% 20%/330% auto;box-shadow:inset 0 1px 2px rgba(20,50,70,.35),inset 0 -1px 1px rgba(255,255,255,.6),0 0 0 .5px rgba(255,255,255,.7);transition:background-image .6s}
+.posy [data-sky=day]{--sky:url(../img/posy/sky.webp)}.posy [data-sky=dusk]{--sky:url(../img/posy/sky-dusk.webp)}.posy [data-sky=dawn]{--sky:url(../img/posy/sky-dawn.webp)}.posy [data-sky=night]{--sky:url(../img/posy/sky-night.webp)}
+.posy .skin i{background-image:var(--sky)}
+/* the other end: what the person you made it for gets */
+.posy.gift .nav,.posy.gift .side,.posy.gift .fan,.posy.gift .cap,.posy.gift .send{display:none}.posy.gift .go{top:597px}.posy.gift .touch{height:640px}.posy .pull{position:absolute!important;z-index:5;left:50%;bottom:76px;width:150px;margin-left:-75px;opacity:0;pointer-events:none;visibility:hidden}.posy.gift .pull{visibility:visible}.posy .pull:focus-visible{opacity:1}
+/* the days, printed along the top of the hill */
+.posy .days{position:absolute;inset:0;z-index:4;pointer-events:none}
+.posy .days .d{position:absolute;left:0;top:0;width:44px;height:44px;display:grid;place-content:center;justify-items:center;gap:1px;will-change:transform;color:var(--ink)}
+.posy .days .for{pointer-events:auto}.posy .days i{font-style:normal;font-size:10.5px;line-height:12px;letter-spacing:.01em;color:#6a665f}.posy .days b{font:400 21px/22px var(--fell);letter-spacing:-.01em}
+.posy .days .for:focus-visible{outline-offset:0;border-radius:14px}
+/* photos */
+.posy .fan{position:absolute;z-index:1;left:0;right:0;top:626px;height:248px;touch-action:none;cursor:grab}.posy .fan.dragging{cursor:grabbing}
+.posy .pic{position:absolute;left:143px;top:10px;width:116px;height:154.67px;border-radius:15px;transform-origin:50% 50%;will-change:transform}
+.posy .pic::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 30px -14px rgba(34,46,58,.5),0 3px 8px -3px rgba(34,46,58,.24)}
+.posy .pic img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover;pointer-events:none}
+.posy .pic::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(20,24,28,.12);background:#fbfaf8;opacity:calc(var(--d)*.34);pointer-events:none}
+.posy .pic .sub{border-radius:0;opacity:0;transition:opacity .5s var(--out),transform .6s var(--out);filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 7px 9px rgba(20,24,28,.36))}
+.posy .pic.mid .sub{opacity:1;transform:translateY(-3px) scale(1.03)}.posy .pic.press .sub{transform:translateY(-7px) scale(1.07);transition-duration:.25s}
+.posy .pic.gone .sub{opacity:0;transition-duration:.05s}
+.posy .cap{position:absolute;z-index:1;left:0;right:0;top:808px;text-align:center;font-size:13px;line-height:18px;color:var(--soft);display:grid}.posy .cap .sw{grid-area:1/1}.posy .cap b{font-weight:550;color:var(--ink);margin-right:3px}
+/* the silk is drawn on the canvas; these are its two buttons, cut to the same outline */
+.posy .silk{position:absolute;z-index:4;color:transparent!important;touch-action:manipulation}
+.posy .go{left:73px;top:475px;width:256px;height:141px;clip-path:polygon(17% 3%,35% 14%,50% 17%,65% 14%,86% 3%,94% 13%,100% 60%,97% 80%,84% 97%,80% 66%,82% 34%,71% 48%,50% 56%,28% 48%,19% 37%,26% 70%,22% 100%,2% 80%,7% 28%)}
+.posy.wrapped .go,.posy.people .go,.posy:not(.sashed) .send,.posy.reading .send{visibility:hidden;pointer-events:none}
+.posy .send{left:75px;top:753px;width:252px;height:85px;clip-path:polygon(7% 7%,18% 2%,26% 11%,84% 12%,95% 32%,100% 98%,91% 78%,86% 66%,27% 69%,12% 53%,0 57%)}
+.posy .go:focus-visible,.posy .send:focus-visible{clip-path:none;outline:2px solid #228aac;outline-offset:1px;border-radius:30px}.posy .send:focus-visible{outline-offset:7px}
+/* where a flower came from */
+.posy .memo{position:absolute;z-index:4;left:var(--x);top:var(--y);width:268px;min-height:104px;border-radius:24px;padding:12px;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;pointer-events:none;opacity:0;transform:scale(.72);filter:blur(12px);transition:opacity .4s var(--out),transform .6s var(--out),filter .5s var(--out);background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.40) 55%,rgba(255,255,255,.52));-webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);box-shadow:inset 0 1px 1.5px rgba(255,255,255,.9),inset 0 0 0 .5px rgba(255,255,255,.6),0 .5px 1px rgba(28,62,82,.16),0 26px 46px -20px rgba(28,62,82,.5)}
+.posy .memo.on{opacity:1;transform:none;filter:none}.posy .memo.bare{grid-template-columns:1fr;padding-left:20px}
+.posy .memo img{width:62px;height:80px;object-fit:cover;border-radius:12px;box-shadow:0 8px 14px -7px rgba(34,46,58,.5)}
+.posy .memo b{font-weight:550;font-size:13px;letter-spacing:-.002em}.posy .memo i{font-style:normal;font-size:13px;color:#5b6166;margin-left:6px}.posy .memo p{font:400 18.5px/1.2 var(--fell);margin-top:5px;letter-spacing:-.008em}
+@media (prefers-reduced-motion:reduce){.posy *{transition-delay:0s!important}}
+/* the card: folded cotton paper. Closed, it's exactly the little one on the bunch; open, it's perfectly straight */
+.posy .letter{position:absolute;inset:0;z-index:6;visibility:hidden;cursor:pointer}.posy .letter.ready{visibility:visible}
+.posy .dim{position:absolute;inset:0;background:rgba(244,249,251,.30);-webkit-backdrop-filter:blur(15px) saturate(1.25);backdrop-filter:blur(15px) saturate(1.25);opacity:0;transition:opacity .8s .1s cubic-bezier(.4,0,.3,1)}.posy .letter.on .dim{opacity:1;transition:opacity .9s cubic-bezier(.3,.5,.3,1)}
+.posy .fold{position:absolute;left:38px;top:372px;width:326px;height:204px;perspective:1500px;-webkit-perspective:1500px;transform:translate(var(--fx),var(--fy)) rotate(var(--fa)) scale(var(--fs));transition:transform .78s .2s cubic-bezier(.5,.02,.16,1)}
+.posy .letter.on .fold{transform:none;transition:transform 1s cubic-bezier(.32,.62,.12,1)}
+.posy .sheet{position:absolute;inset:0;background:url(../img/posy/card.webp) 0 0/100% 100%}
+.posy .in{display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding:26px 28px 23px;filter:drop-shadow(0 30px 34px rgba(24,54,74,.34)) drop-shadow(0 3px 6px rgba(24,54,74,.20))}
+.posy .in::before{content:"";position:absolute;left:3px;right:3px;top:0;height:40px;background:linear-gradient(180deg,rgba(70,60,40,.20),rgba(70,60,40,.05) 34%,transparent);pointer-events:none}
+.posy .in .line{font:400 25.5px/1.19 var(--fell);letter-spacing:-.014em;display:grid;place-items:center;text-wrap:balance}.posy .in .line .sw{grid-area:1/1}.posy .long .in{padding-top:22px}.posy .long .in .line{font-size:23px}.posy .in small{font-size:13.5px;line-height:18px;color:#6d6860}
+.posy .cover{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(0);transition:transform .62s cubic-bezier(.5,0,.3,1)}
+.posy .letter.on .cover{transform:rotateX(180deg);transition:transform 1.35s .34s cubic-bezier(.42,.02,.14,1)}
+.posy .cover .sheet{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.posy .out{display:block;text-align:center}.posy .out .name{position:absolute;left:0;right:0;top:0;font:400 88.6px/204px var(--fell);letter-spacing:-1.42px}
+.posy .lining{background:none!important;transform:rotateX(180deg)}
+.posy .lining::before{content:"";position:absolute;inset:0;background:url(../img/posy/card.webp) 0 0/100% 100%;transform:scaleY(-1)}
+.posy .lining::after{content:"";position:absolute;left:13px;right:13px;top:13px;bottom:12px;border-radius:2px;background:var(--sky) 62% 6%/178% auto;mix-blend-mode:multiply;opacity:.97}
+.posy .lining b{position:absolute;z-index:2;left:3px;right:3px;bottom:0;height:46px;background:linear-gradient(0deg,rgba(20,46,64,.26),rgba(20,46,64,.06) 38%,transparent)}
+/* the flower that line is about, lying on the lining */
+.posy .petal{position:absolute;left:38px;top:168px;width:326px;height:204px;pointer-events:none;opacity:0;transition:opacity .22s}.posy .letter.on .petal{opacity:1;transition:opacity .5s 1.12s}
+.posy .petal img{position:absolute;max-width:none;transform:rotate(var(--r));filter:drop-shadow(-2px 8px 6px rgba(16,40,56,.42)) drop-shadow(-1px 2px 1.5px rgba(16,40,56,.3));transition:opacity .6s var(--out),transform .95s var(--out),filter .7s var(--out)}
+.posy .petal .fresh{opacity:0;transform:translateY(-26px) rotate(calc(var(--r) - 5deg)) scale(1.09)}.posy .petal .gone{opacity:0;transform:translateY(-16px) rotate(calc(var(--r) + 3deg)) scale(1.05);transition-duration:.45s,.6s,.4s}
+.posy .src{position:absolute;left:24px;right:24px;top:596px;text-align:center;font-size:13.5px;line-height:18px;color:#3f4b52;display:grid}.posy .src .sw{grid-area:1/1}
+.posy .again{position:absolute!important;left:50%;top:631px;width:142px;margin-left:-71px}
+.posy .src,.posy .again{opacity:0;filter:blur(8px);transition:opacity .3s var(--out),filter .3s var(--out),transform .5s var(--out)}.posy .letter.on .src,.posy .letter.on .again{opacity:1;filter:none;transition-delay:1.15s,1.15s,0s}
+.posy .peek{position:absolute!important;z-index:5;left:50%;bottom:135px;width:150px;margin-left:-75px;opacity:0;pointer-events:none}.posy .peek:focus-visible{opacity:1}
+.posy~.home-bar{color:#161514;transition:color .6s}
+/* the caption leaves before the photos do, and comes back once they've settled */
+.posy .fan{opacity:0;transition:opacity 1s var(--out)}.posy .cap{opacity:0;transition:opacity .16s linear}.posy.in .fan{opacity:1}.posy.in:not(.wrapped):not(.people) .cap{opacity:1;transition:opacity .8s 1.15s var(--out)}
+.posy.in:not(.did) .pic.mid .sub{animation:nudge 1.9s 3.2s cubic-bezier(.4,0,.2,1) 2}@keyframes nudge{0%,100%{transform:translateY(-3px) scale(1.03)}46%{transform:translateY(-19px) scale(1.08)}}
